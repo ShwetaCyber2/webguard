@@ -6,66 +6,77 @@ A read-only security configuration auditor for web infrastructure. Checks your o
 
 For use on infrastructure you own or have explicit written permission to audit. This tool sends no exploit payloads, but running automated scans against systems you don't control may still violate terms of service or local law.
 
----
+\---
 
 ## 📦 Installation
 
 ### Prerequisites
-- **Python 3.8 or newer** — check with `python --version`. If you don't have Python, download it from [python.org](https://www.python.org/downloads/) (on Windows, check "Add Python to PATH" during install).
-- **Git** — download from [git-scm.com](https://git-scm.com/downloads) if you don't already have it.
+
+* **Python 3.8 or newer** — check with `python --version`. If you don't have Python, download it from [python.org](https://www.python.org/downloads/) (on Windows, check "Add Python to PATH" during install).
+* **Git** — download from [git-scm.com](https://git-scm.com/downloads) if you don't already have it.
 
 ### Step 1 — Clone the repository
+
 Open a terminal (Command Prompt, PowerShell, or your shell of choice) and run:
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/webguard.git
+git clone https://github.com/ShwetaCyber2/webguard.git
 cd webguard
 ```
 
 ### Step 2 — Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 If you have both Python 2 and 3 installed and `pip` points to the wrong one, use:
+
 ```bash
 pip3 install -r requirements.txt
 ```
 
 ### Step 3 — Run the tool
+
 ```bash
 python app.py
 ```
+
 (or `python3 app.py` if needed)
 
 A dark-themed desktop window should open. Enter a target URL and click **Run Audit**.
 
----
+\---
 
 ## 🔍 What It Checks
 
-| Module | What It Does |
-|---|---|
-| 🔒 Security Headers | 9 headers including HSTS, CSP, X-Frame-Options, with plain-language risk explanations and remediation steps |
-| 🔐 SSL/TLS | Certificate expiry, weak protocol detection (TLS 1.0/1.1), cipher strength |
-| 🔀 HTTP → HTTPS Redirect | Confirms HTTP traffic is redirected, and that the redirect is permanent (301) |
-| 🍪 Cookie Flags | HttpOnly, Secure, SameSite attribute checks |
-| 🌐 CORS Policy | Wildcard origin detection, credential exposure checks |
-| 📁 Sensitive Files | Checks for exposed .env, .git, phpinfo, config files (with false-positive filtering) |
-| 🤖 robots.txt / sitemap | Audits disclosed paths and site structure exposure |
-| 🧬 Tech Fingerprinting | Identifies server software, frameworks, and libraries in use |
-| 🌍 Subdomains | DNS-based discovery of active subdomains |
+|Module|What It Does|
+|-|-|
+|🔒 Security Headers|9 headers including HSTS, CSP, X-Frame-Options, with plain-language risk explanations and remediation steps|
+|🔐 SSL/TLS|Certificate expiry, weak protocol detection (TLS 1.0/1.1), cipher strength|
+|🔀 HTTP → HTTPS Redirect|Confirms HTTP traffic is redirected, and that the redirect is permanent (301)|
+|🍪 Cookie Flags|HttpOnly, Secure, SameSite attribute checks|
+|🌐 CORS Policy|Wildcard origin detection, credential exposure checks|
+|📁 Sensitive Files|Checks for exposed .env, .git, phpinfo, config files (with false-positive filtering)|
+|🤖 robots.txt / sitemap|Audits disclosed paths and site structure exposure|
+|🧬 Tech Fingerprinting|Identifies server software, frameworks, and libraries in use|
+|🌍 Subdomains|DNS-based discovery of active subdomains|
 
 ## 📤 Output
-- **Security Score** — 0–100 with letter grade (A–F)
-- **HTML Report** — exportable, includes remediation steps and attack scenarios for each finding
-- **JSON Export** — for integration with other tooling
+
+* **Security Score** — 0–100 with letter grade (A–F)
+* **HTML Report** — exportable, includes remediation steps and attack scenarios for each finding
+* **JSON Export** — for integration with other tooling
 
 ## 🚫 What This Tool Does NOT Do
-- Send XSS or SQL injection payloads
-- Brute-force directories or attempt authentication bypass
-- Perform any kind of exploitation
 
----
+* Send XSS or SQL injection payloads
+* Brute-force directories or attempt authentication bypass
+* Perform any kind of exploitation
+
+\---
 
 ## 🛠️ Tech Stack
+
 Python · Tkinter · Requests · BeautifulSoup4 · `ssl` / `socket` (standard library)
+
