@@ -2,11 +2,6 @@
 
 A read-only security configuration auditor for web infrastructure. Checks your own websites for misconfigurations — no attack payloads are sent.
 
-!\[Security Score](https://img.shields.io/badge/security-defensive--only-brightgreen)
-!\[Python](https://img.shields.io/badge/python-3.8%2B-blue)
-
-\---
-
 ## ⚠️ Disclaimer
 
 For use on infrastructure you own or have explicit written permission to audit. This tool sends no exploit payloads, but running automated scans against systems you don't control may still violate terms of service or local law.
@@ -50,26 +45,6 @@ python app.py
 (or `python3 app.py` if needed)
 
 A dark-themed desktop window should open. Enter a target URL and click **Run Audit**.
-
-\---
-
-## 🧩 Troubleshooting
-
-**"python is not recognized as an internal or external command" (Windows)**
-Python isn't on your system PATH. Reinstall Python from python.org and check "Add Python to PATH" during setup, or manually add it via System Environment Variables.
-
-**"No module named 'requests'" or similar**
-Dependencies weren't installed. Re-run `pip install -r requirements.txt` from inside the `webguard` folder.
-
-**"No module named 'pyarmor\_runtime\_000000.pyarmor\_runtime'"**
-The `pyarmor\_runtime\_000000/` folder wasn't downloaded alongside `app.py`, or you're on a different OS than the build targets. Make sure you cloned the full repo rather than downloading a single file.
-
-**Tkinter window doesn't appear / "No module named tkinter" (Linux)**
-Tkinter sometimes isn't bundled with Python on Linux. Install it separately:
-
-```bash
-sudo apt install python3-tk
-```
 
 \---
 
